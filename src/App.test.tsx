@@ -79,4 +79,44 @@ describe('smoke: основной сценарий «Первый запуск �
     expect(screen.queryByText('Анна')).not.toBeInTheDocument()
     expect(screen.queryByText('anna@mail.ru')).not.toBeInTheDocument()
   })
+
+  it('имя можно изменить в профиле, новое имя сохраняется после перезагрузки', async () => {
+    const user = await signIn('anna@mail.ru')
+    await user.type(await screen.findByLabelText('Имя', {}, WAIT), 'Анна')
+    await user.click(screen.getByRole('button', { name: 'Далее' }))
+
+    await user.click(await screen.findByRole('button', { name: 'Изменить имя' }, WAIT))
+    const input = screen.getByLabelText('Новое имя')
+    expect(input).toHaveValue('Анна')
+    // Без изменений сохранять нечего.
+    expect(screen.getByRole('button', { name: 'Сохранить' })).toBeDisabled()
+
+    await user.clear(input)
+    await user.type(input, 'мария')
+    await user.click(screen.getByRole('button', { name: 'Сохранить' }))
+
+    expect(await screen.findByRole('heading', { name: 'Мария' }, WAIT)).toBeInTheDocument()
+    expect(screen.queryByLabelText('Новое имя')).not.toBeInTheDocument()
+
+    const { unmount } = render(<App />)
+    expect(screen.getAllByRole('heading', { name: 'Мария' })).toHaveLength(2)
+    unmount()
+  })
+
+  it('изменение имени: недопустимые символы и отмена', async () => {
+    const user = await signIn('anna@mail.ru')
+    await user.type(await screen.findByLabelText('Имя', {}, WAIT), 'Анна')
+    await user.click(screen.getByRole('button', { name: 'Далее' }))
+    await user.click(await screen.findByRole('button', { name: 'Изменить имя' }, WAIT))
+
+    const input = screen.getByLabelText('Новое имя')
+    await user.clear(input)
+    await user.type(input, 'Анна123')
+    expect(screen.getByRole('alert')).toHaveTextContent('только буквы')
+    expect(screen.getByRole('button', { name: 'Сохранить' })).toBeDisabled()
+
+    await user.click(screen.getByRole('button', { name: 'Отмена' }))
+    expect(screen.getByRole('heading', { name: 'Анна' })).toBeInTheDocument()
+    expect(screen.queryByLabelText('Новое имя')).not.toBeInTheDocument()
+  })
 })

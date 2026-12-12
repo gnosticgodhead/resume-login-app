@@ -101,7 +101,9 @@ export default function App() {
 
         {screen === 'name' && <NameScreen onSave={handleNameSaved} />}
 
-        {screen === 'profile' && user && <ProfileScreen user={user} onLogout={handleLogout} />}
+        {screen === 'profile' && user && (
+          <ProfileScreen user={user} onLogout={handleLogout} onRename={handleNameSaved} />
+        )}
       </main>
 
       <Toaster theme="light" position="top-center" />
