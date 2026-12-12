@@ -12,7 +12,35 @@ const KEYS = {
   onboardingDone: 'onboardingDone',
   users: 'users',
   session: 'session',
+  codeStates: 'codeStates',
 } as const
+
+export type StoredCodeState = { sentAt: number; attempts: number }
+
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v)
+
+/** Состояния кода по почте. Битые записи отбрасываются. */
+export function loadCodeStates(): Record<string, StoredCodeState> {
+  const raw = read<unknown>(KEYS.codeStates, {})
+  if (!isRecord(raw)) return {}
+  const result: Record<string, StoredCodeState> = {}
+  for (const [email, v] of Object.entries(raw)) {
+    if (
+      isRecord(v) &&
+      Number.isFinite(v.sentAt) &&
+      Number.isInteger(v.attempts) &&
+      (v.attempts as number) >= 0
+    ) {
+      result[email] = { sentAt: v.sentAt as number, attempts: v.attempts as number }
+    }
+  }
+  return result
+}
+
+export function saveCodeStates(states: Record<string, StoredCodeState>) {
+  write(KEYS.codeStates, states)
+}
 
 function read<T>(key: string, fallback: T): T {
   try {
