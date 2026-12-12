@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+
+/*
+ * Тема по DESIGN.md. Значения сняты с макетов в concept/.
+ * :root — сырые токены, @theme — их привязка к классам Tailwind
+ * (bg-primary, text-large-title, rounded-button и т. д.).
+ */
+
+:root {
+  /* Цвета: основные */
+  --background: #fbfbfb;
+  --surface: #ffffff;
+  --foreground: #1a1a1a;
+  --muted-foreground: #5b5a63;
+  --primary: #4b3eee;
+  --primary-foreground: #ffffff;
+  --ink: #1c1b1f;
+  --disabled: #c7c7cc;
+  --placeholder: #c7c7cc;
+  --input: #c7c7cc;
+  --destructive: #d70015;
+
+  /* Цвета: код и индикаторы */
+  --cell: #f2f3f5;
+  --cell-border: #d7d7db;
+  --error-surface: #ffadad;
+  --dot: #c1c1c3;
+
+  /* Иллюстрации */
+  --folder-orange: #ee6a45;
+  --folder-lime: #cfffa7;
+  --folder-blue: #aadaed;
+  --folder-purple: #d97bff;
+
+  /* Остальные токены shadcn/ui — из тех же цветов */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--cell);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--cell);
+  --accent: var(--cell);
+  --accent-foreground: var(--foreground);
+  --border: var(--cell-border);
+  --ring: var(--primary);
+
+  /* Радиусы */
+  --radius: 12px;
+
+  /* Типографика: обычная шкала (до 430 px) */
+  --fs-large-title: 34px;
+  --lh-large-title: 41px;
+  --fs-title: 28px;
+  --lh-title: 34px;
+  --fs-body: 17px;
+  --lh-body: 24px;
+  --fs-code: 20px;
+  --lh-code: 24px;
+
+  /* Размеры элементов */
+  --control-height: 50px;
+}
+
+/* Large: экраны от 430 px — заголовки и основной текст крупнее */
+@media (min-width: 430px) {
+  :root {
+    --fs-large-title: 36px;
+    --lh-large-title: 43px;
+    --fs-title: 32px;
+    --lh-title: 38px;
+    --fs-body: 18px;
+    --lh-body: 26px;
+    --fs-code: 22px;
+    --lh-code: 26px;
+  }
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ink: var(--ink);
+  --color-disabled: var(--disabled);
+  --color-placeholder: var(--placeholder);
+  --color-input: var(--input);
+  --color-destructive: var(--destructive);
+  --color-cell: var(--cell);
+  --color-cell-border: var(--cell-border);
+  --color-error-surface: var(--error-surface);
+  --color-dot: var(--dot);
+  --color-folder-orange: var(--folder-orange);
+  --color-folder-lime: var(--folder-lime);
+  --color-folder-blue: var(--folder-blue);
+  --color-folder-purple: var(--folder-purple);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  /* Радиусы: rounded-button, rounded-field, rounded-cell, rounded-folder */
+  --radius-button: var(--radius);
+  --radius-field: var(--radius);
+  --radius-cell: 10px;
+  --radius-folder: 16px;
+  /* Шкала shadcn/ui: rounded-lg = 12 px */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  /* Размеры текста: text-large-title, text-title, text-body, ... */
+  --text-large-title: var(--fs-large-title);
+  --text-large-title--line-height: var(--lh-large-title);
+  --text-large-title--font-weight: 700;
+  --text-large-title--letter-spacing: -0.01em;
+  --text-title: var(--fs-title);
+  --text-title--line-height: var(--lh-title);
+  --text-title--font-weight: 700;
+  --text-title--letter-spacing: -0.01em;
+  --text-body: var(--fs-body);
+  --text-body--line-height: var(--lh-body);
+  --text-button: 17px;
+  --text-button--line-height: 22px;
+  --text-button--font-weight: 600;
+  --text-code: var(--fs-code);
+  --text-code--line-height: var(--lh-code);
+  --text-code--font-weight: 600;
+  --text-subhead: 15px;
+  --text-subhead--line-height: 20px;
+  --text-caption: 13px;
+  --text-caption--line-height: 18px;
+
+  /* Отступы и размеры: px-gutter, h-control */
+  --spacing-gutter: 16px;
+  --spacing-control: var(--control-height);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
