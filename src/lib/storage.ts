@@ -75,9 +75,22 @@ export function setOnboardingDone() {
   write(KEYS.onboardingDone, true)
 }
 
+/** Пользователь из хранилища: почта — строка, имя — строка или null. */
+function isUser(v: unknown): v is User {
+  return (
+    isRecord(v) &&
+    typeof v.email === 'string' &&
+    (v.name === null || typeof v.name === 'string')
+  )
+}
+
+/**
+ * localStorage может изменить кто угодно через DevTools или расширение,
+ * поэтому записи неверной формы отбрасываются, а не ломают приложение.
+ */
 function getUsers(): User[] {
   const users = read<unknown>(KEYS.users, [])
-  return Array.isArray(users) ? (users as User[]) : []
+  return Array.isArray(users) ? users.filter(isUser) : []
 }
 
 export function findUser(email: string): User | undefined {
@@ -90,8 +103,10 @@ export function saveUser(user: User) {
 }
 
 export function getSession(): Session | null {
-  const session = read<Session | null>(KEYS.session, null)
-  return session && typeof session.email === 'string' ? session : null
+  const session = read<unknown>(KEYS.session, null)
+  return isRecord(session) && typeof session.email === 'string'
+    ? { email: session.email }
+    : null
 }
 
 export function setSession(email: string) {
